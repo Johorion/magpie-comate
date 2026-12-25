@@ -146,7 +146,7 @@
 - 静态核对：对照 `src/` 源码与 `package.json` 导出 18 个模型的公开 id / 显示名 / 上下文 / tag /
   倍率 / 看图 / 思考档；对照 `src/errors.mjs` 核对 12 个 code、hint、`classifyUpstream` 与
   `errorResponseOf`；对照 `docs/protocol.md` 与 `CLIENT.pluginVersion = 4.13.0`。
-- 参考源核对：阅读 `httpdone/magpie-comate` 的 `PROTOCOL.md` 与参考实现、`DaBinBinah/baidu-comate-bridge`
+- 参考源核对：阅读 `johorion/magpie-comate` 的 `PROTOCOL.md` 与参考实现、`johorion/baidu-comate-bridge`
   的 `comate-auth.mjs` 等文件、`magpie-dumate-plus` 的协议/许可说明与 `scripts/`，用于 `NOTICE.md` 与
   `docs/parity.md`。
 

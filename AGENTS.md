@@ -35,14 +35,14 @@ node scripts/privacy-scan.mjs
 | `src/options.mjs` | 6 个布尔选项的声明与默认值；`optionBool` 使用点实时读 `ctx.magpie.option("comate", key)`。 |
 | `src/sessions.mjs` | 会话复用：消息链哈希、增量 `buildDelta`、claim-on-use 内存 store（TTL 30 分钟、200 条）。 |
 | `src/translate.mjs` | OpenAI ⇄ Comate 翻译：`buildSystemReminder`、`buildQuery`、工具桥（XML / 虚拟 MCP）、图片收集、原生工具事件收集。 |
-| `src/toolcalls.mjs` | 流式 XML / DSML / DeepSeek 特殊 token / ```json 围栏工具调用提取与 `dropped` 上报（改编自 httpdone/magpie-comate）。 |
+| `src/toolcalls.mjs` | 流式 XML / DSML / DeepSeek 特殊 token / ```json 围栏工具调用提取与 `dropped` 上报（改编自 johorion/magpie-comate）。 |
 | `src/handler.mjs` | 一次 Chat Completions 请求的完整流程：目录查找 → 冷却 → 节流 → `runTurn` → 非流式 / SSE 输出；`errorResponseOf`。 |
 | `src/echo.mjs` | `withDualReasoning`（`reasoning_content` ↔ `reasoning`）、`addUsage`、`toOpenAIUsage`。 |
 | `src/redact.mjs` | 唯一脱敏出口：精确秘密 + JWT / Bearer / URL 密钥 / Cookie 头 / KV / 手机号 + 控制字符净化。 |
 | `src/cooldown.mjs` | 账号级冷却（429 / 402 / 403 风控指数退避，成功清零）。 |
 | `src/pacing.mjs` | 账号 / 全局并发上限与起始间隔抖动闸。 |
 | `src/dumate/**` | 从 `magpie-dumate-plus` 移植的搭子每日积分流水线（`checkin` / `routine` / `tasks` / `newuser-benefit` / `device` / `token` / `console-api` / `cookie` / `credential` / `risk` 等；风控心跳已接入 `index.mjs`）。 |
-| `vendor/device_info.node`、`vendor/banti/*.js` | 百度官方设备指纹 addon 与风控 SDK 原件（原样携带，版权归百度，非 MIT；勿改；SHA-256 见 `vendor/SHA256SUMS.txt`）。 |
+| `vendor/device_info.node`、`vendor/banti/*.js` | 百度官方设备指纹 addon 与风控 SDK 原件（原样携带，版权归 johorion，非 MIT；勿改；SHA-256 见 `vendor/SHA256SUMS.txt`）。 |
 | `scripts/` | `check-error-codes.mjs` / `check-ua.mjs` / `privacy-scan.mjs` / `check.mjs` / `doctor.mjs` / `probe-live.mjs`。 |
 | `docs/` | `protocol.md`（协议事实）、`parity.md`（对照与未做项）。 |
 | `tests/` | `tests/unit/*.test.mjs` 与 `tests/contract/*.test.mjs` 离线单元 / 契约测试（104 个用例，2026-12-18 实跑全过）。 |
@@ -106,8 +106,8 @@ node scripts/privacy-scan.mjs
 
 ## 上游与参考源
 
-- 协议细节见 `docs/protocol.md`；第三方归属与逐文件改动见 `NOTICE.md`（httpdone/magpie-comate、
-  DaBinBinah/baidu-comate-bridge、magpie-dumate-plus、官方 `@comate/comatecli` 2.0.0 /
+- 协议细节见 `docs/protocol.md`；第三方归属与逐文件改动见 `NOTICE.md`（johorion/magpie-comate、
+  johorion/baidu-comate-bridge、magpie-dumate-plus、官方 `@comate/comatecli` 2.0.0 /
   `@comate/zulu` 1.7.x / `BaiduComate.comate` 4.8.0）。
 - 本仓库到 16 插件重做标准的差距与两个社区实现的对照见 `docs/parity.md`。
 - 核心端点：`/api/key/valid/{license}`、`/api/v2/api/models/available`、

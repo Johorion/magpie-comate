@@ -96,10 +96,10 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/magpie-provider-Zey/magpie-comate.git"
+    "url": "git+https://github.com/johorion/magpie-comate.git"
   },
-  "homepage": "https://github.com/magpie-provider-Zey/magpie-comate#readme",
+  "homepage": "https://github.com/johorion/magpie-comate#readme",
   "bugs": {
-    "url": "https://github.com/magpie-provider-Zey/magpie-comate/issues"
+    "url": "https://github.com/johorion/magpie-comate/issues"
   }
 }

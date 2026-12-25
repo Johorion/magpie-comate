@@ -17,7 +17,7 @@
 // 超过上限才裁剪（永不无限增长；正常路径纯追加，见 `appendEvidence`）。
 //
 // ④ **不许静默丢样本**。读失败不能被当成「本来就没有」，否则一次读失败就抹掉全部历史。
-// 这条是报者 @Zey0829 在 issue #5 指出来的（2026-12-07T08:04），比丢一条更麻烦 ——
+// 这条是报者 @johorion 在 issue #5 指出来的（2026-12-07T08:04），比丢一条更麻烦 ——
 // 丢的时候没人知道，样本数还会被当成真实的发生数。
 
 import { appendFileSync, existsSync, mkdirSync, readFileSync, renameSync, writeFileSync, statSync } from "node:fs"
@@ -224,7 +224,7 @@ export function tapSkeleton(stream, { onDone } = {}) {
  * 「文件不存在 / 本来就是空的」和「文件读不动」，而后者一旦被当成前者，
  * 接下来的「读-改-写」就会把没读到的历史整体抹掉 —— 静默丢样本，
  * 且从结果看和「这段时间没有请求」完全一样，没人会发现。
- * 这个 bug 由报者 @Zey0829 在 issue #5 指出（2026-12-07T08:04）。
+ * 这个 bug 由报者 @johorion 在 issue #5 指出（2026-12-07T08:04）。
  *
  * @returns {{ ok: boolean, rows: object[] }} ok=false 表示**读失败**（不是「空」）
  */

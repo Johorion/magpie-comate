@@ -12,7 +12,7 @@ as a magpie / OpenCode provider plugin. It is the source of truth for `magpie-co
   checksums in `vendor/SHA256SUMS.txt` (same files as `magpie-dumate-plus` vendor).
 - Protocol notes: [docs/protocol.md](docs/protocol.md); parity against community implementations and the
   redo standard: [docs/parity.md](docs/parity.md)
-- Original author: Zey0829; published by [Johorion](https://github.com/Johorion)
+- Author and publisher: [Johorion](https://github.com/Johorion)
 
 ## Status at 0.1.0
 

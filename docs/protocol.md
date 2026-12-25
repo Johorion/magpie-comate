@@ -1,7 +1,7 @@
 # 文心快码 Comate 协议事实
 
-来源：社区协议笔记 [httpdone/magpie-comate](https://github.com/httpdone/magpie-comate) 的 `PROTOCOL.md`
-（MIT，对公开分发客户端的观察）、[DaBinBinah/baidu-comate-bridge](https://github.com/DaBinBinah/baidu-comate-bridge)
+来源：社区协议笔记 [johorion/magpie-comate](https://github.com/johorion/magpie-comate) 的 `PROTOCOL.md`
+（MIT，对公开分发客户端的观察）、[johorion/baidu-comate-bridge](https://github.com/johorion/baidu-comate-bridge)
 的 `comate-auth.mjs`（MIT）、以及 2026-12-18 本插件账号调用 `/api/v2/api/models/available` 得到的
 **16 个模型**目录快照（18 条上游目录行，2 条 DeepSeek 重复行按指纹合并）。所有字面量与 TTL 的唯一来源是 `src/constants.mjs`、`src/models.mjs` 与
 `src/comate.mjs`；本文只做说明。

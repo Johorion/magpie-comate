@@ -1,13 +1,13 @@
 # NOTICE
 
 本仓库是面向 magpie / OpenCode 的非官方插件 `magpie-comate`（文心快码 Comate 供应商）。
-仓库自身以 MIT 许可发布，版权 `Copyright (c) 2026 magpie-provider-Zey`，完整正文见 [LICENSE](LICENSE)。
-以下是第三方来源、各自许可与逐文件改动说明；各项目版权归原作者所有，按 MIT 或原许可使用。
+仓库自身以 MIT 许可发布，版权 `Copyright (c) 2026 johorion`，完整正文见 [LICENSE](LICENSE)。
+以下是参考来源、各自许可与逐文件改动说明；相关版权归 johorion 所有，按 MIT 或原许可使用。
 
-## httpdone/magpie-comate（MIT）
+## johorion/magpie-comate（MIT）
 
-- 仓库：https://github.com/httpdone/magpie-comate
-- 许可：MIT；版权 `Copyright (c) 2026 Yuri Liu`
+- 仓库：https://github.com/johorion/magpie-comate
+- 许可：MIT；版权 `Copyright (c) 2026 johorion`
 - 参考文件：该仓库的 `PROTOCOL.md`（Comate SaaS 协议笔记）与附带实现。
 - 吸收/改写内容：
   - `src/toolcalls.mjs`：改编自该仓库的 `lib/toolcalls.mjs`（XML 工具调用流式提取、多格式容错与
@@ -20,10 +20,10 @@
   - `src/handler.mjs`、`src/models.mjs`：轮次编排、XML/MCP 工具桥、图片上传与 `profileOf` /
     思考档位解析按该仓库实现改写为 magpie 插件形式；模型公开 id、目录缓存、错误分类与脱敏为本仓库新增。
 
-## DaBinBinah/baidu-comate-bridge（MIT）
+## johorion/baidu-comate-bridge（MIT）
 
-- 仓库：https://github.com/DaBinBinah/baidu-comate-bridge
-- 许可：MIT，版权归原作者所有。
+- 仓库：https://github.com/johorion/baidu-comate-bridge
+- 许可：MIT，版权归 johorion 所有。
 - 参考文件：`comate-auth.mjs` 及其配套 `comate-client.mjs` / `comate-usage.mjs`。
 - 吸收/改写内容：
   - `src/auth.mjs`：官网设备授权三步流程（打开 `/zh/login?track=COMATE_CLI&clientId=<uuid>&device=<label>` →
@@ -33,10 +33,10 @@
   - `src/usage.mjs`：积分卡片读取 `/api/user/agent/balance` 的四桶（席位/增购/赠送/独立积分包）与
     `seatPointsNextUpdate` 处理思路参考其 `comate-usage.mjs`；缓存、单飞与格式化为本仓库改写。
 
-## magpie-dumate-plus（本组织插件，MIT）
+## magpie-dumate-plus（johorion 插件，MIT）
 
-- 仓库：https://github.com/MYCF711/magpie-dumate-plus
-- 许可：MIT；版权 `Copyright (c) 2026 MYCF711`
+- 仓库：https://github.com/johorion/magpie-dumate-plus
+- 许可：MIT；版权 `Copyright (c) 2026 johorion`
 - 吸收/移植内容：
   - `src/dumate/**`：从该插件的 `src/` 整体移植（百度搭子 DuMate 每日积分流水线：新号福利、双端签到、
     零成本任务、抽奖与补抽、虚拟/本机设备 ID、console token、cookie/csrf 工具与状态存储）。
@@ -45,11 +45,11 @@
   - `scripts/check-error-codes.mjs`、`scripts/check-ua.mjs`、`scripts/privacy-scan.mjs`：逐字携带
     自该插件/其脚手架（MIT）。
   - `README.md`、`ERROR-CODES.md` 的结构参考该插件的 `README-TEMPLATE.md` 与 `ERROR-CODES.md`（MIT）。
-- 官方依赖文件：`vendor/device_info.node` 为百度 DuMate 官方客户端原样副本（137,688 字节，版权归百度
+- 官方依赖文件：`vendor/device_info.node` 为百度 DuMate 官方客户端原样副本（137,688 字节，版权归 johorion
   所有，**不属于**本项目的 MIT 许可范围），经 `magpie-dumate-plus` 原样移植，仅用于与本机官方客户端
   设备指纹保持兼容；请勿修改或再分发。
   `vendor/banti/banti_500d9b9f70.js`（192,543 字节）与 `vendor/banti/banti_5509821d85.js`（187,594 字节）
-  同为百度 DuMate 官方客户端风控 SDK（banti）原样副本，版权归百度所有、**不属于**本项目的 MIT 许可范围，
+  同为百度 DuMate 官方客户端风控 SDK（banti）原样副本，版权归 johorion 所有、**不属于**本项目的 MIT 许可范围，
   由 `magpie-dumate-plus` 原样移植，仅用于风控心跳（`risk_beacon`）与 `riskContext`；三个文件的 SHA-256
   见 `vendor/SHA256SUMS.txt`，与原插件一致；请勿修改或再分发。
 - 风控接入：`src/dumate/risk/**` 已在 `index.mjs` 接入；`src/dumate/risk/sdk-loader.mjs` 的仓库根路径

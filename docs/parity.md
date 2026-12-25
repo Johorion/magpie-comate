@@ -3,15 +3,15 @@
 对照对象（2026-12-18 参考源快照，均在 `comate-src` 中阅读）：
 
 - **本插件**：`magpie-comate` 0.1.3（`src/` 全部实现 + 本仓库文档）。
-- **httpdone/magpie-comate**（MIT）：`PROTOCOL.md` 与 8 个 `.mjs` 参考实现。
-- **DaBinBinah/baidu-comate-bridge**（MIT）：9 个 `.mjs` 参考实现（含 `comate-auth.mjs`、
+- **johorion/magpie-comate**（MIT）：`PROTOCOL.md` 与 8 个 `.mjs` 参考实现。
+- **johorion/baidu-comate-bridge**（MIT）：9 个 `.mjs` 参考实现（含 `comate-auth.mjs`、
   `comate-client.mjs`、`comate-usage.mjs`）。
 - **16 插件重做标准**：本组织重做 magpie 插件时共同遵循的收口口径（公开模型 id、上下文归一、
   1M/K tag、回显、SSE、错误码、脱敏、默认开关、目录缓存、冷却、doctor、probe、文档）。
 
 结论用语：**已对齐** / **部分** / **未对齐** / **未验证**。
 
-| 维度 | 本次 magpie-comate | httpdone/magpie-comate | DaBinBinah/baidu-comate-bridge | 16 插件重做标准 | 结论 |
+| 维度 | 本次 magpie-comate | johorion/magpie-comate | johorion/baidu-comate-bridge | 16 插件重做标准 | 结论 |
 |---|---|---|---|---|---|
 | 模型公开 id | `displayName` → `slugOf` 生成干净公开 id；`api.id` / `apiId` 保留带部署后缀的 raw `modelId`；冲突回退 `rawBase` / `-2`；显示名缺公开 id 字母数字时追加；`findRawModel` 兼容公开 id、raw id、rawBase；请求 `modelKey` 用 raw | 直接用 raw `modelId`（带 `_<hash>`）作 `id` / `api.id` / `/models` id；无公开 id、无 slug、无碰撞处理 | 直接用 raw `modelId` 作 `id` / `/models` id；`toMagpieModel` 无 `api.id`；无公开 id / slug / 碰撞处理 | 公开 id 干净可路由，raw 留在 `api.id`，显示名含 id 字母数字，旧 raw 仍可查找 | 已对齐 |
 | 上下文归一 | `maxContextWindow` 单位 K ×1000；`≥1,000,000` 统一写 `limit.context = 1,000,000`（显示 `1M`）；`<1M` 保留真实值；上游未声明输出上限，不写 `limit.output` | `contextTokens` 有值用真值，缺失回退 `DEFAULT_CONTEXT = 128000`、`DEFAULT_OUTPUT = 32000`；不归一 1M；`limit.output` 写猜测的 32000 | `contextTokens` 有值用真值，缺失回退 `DEFAULT_CONTEXT = 128000`、`DEFAULT_OUTPUT = 32000`；`limit: { context, output }` 不归一 1M | 真实上下文；≥1M 写 1,000,000 显示 1M；未声明不猜输出上限 | 已对齐 |
@@ -42,7 +42,7 @@
   只保留这 1 个登录入口（粘贴 License、粘贴网页 Cookie、官网设备授权三个按钮已按 Zey 要求移除，`src/auth.mjs`
   仍保留设备授权三步导出与单测）。
 - 搭子每日积分完整流水线（新号福利 → 双端签到 → 零成本任务 → 抽奖 → 补抽；移植自
-  `magpie-dumate-plus`，而非 httpdone 的单步双端签到），并包含风控心跳（`risk_beacon` 默认开）及 6 个搭子选项。
+  `magpie-dumate-plus`，而非 johorion 的单步双端签到），并包含风控心跳（`risk_beacon` 默认开）及 6 个搭子选项。
 - 积分卡片：`/api/user/agent/balance` 归一成一个「积分」窗口（带 `resetsAt`）+ 余额字段，四桶语义保留在
   `usage.mjs`；带 60s 成功 / 5s 失败缓存与后台刷新。
 
